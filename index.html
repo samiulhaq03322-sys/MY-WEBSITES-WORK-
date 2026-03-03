@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&T Central Heating | Manchester Plumbing & Heating</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0d2a4d;
+            --secondary-orange: #ff7b00;
+            --light-grey: #f8f9fa;
+            --dark-grey: #333;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-grey);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--secondary-orange);
+            border-radius: 50%;
+            width: 50px; height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* General UI Elements */
+        .btn-primary {
+            background-color: var(--secondary-orange);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-padding { padding: 80px 0; }
+        .bg-light-grey { background-color: var(--light-grey); }
+
+        /* Navbar */
+        .navbar {
+            background: var(--primary-blue);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #fff !important;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand span { color: var(--secondary-orange); }
+
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-orange) !important;
+        }
+
+        /* Hero Carousel */
+        .hero-carousel .carousel-item {
+            height: 80vh;
+            min-height: 500px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent;
+            display: flex; align-items: center;
+        }
+
+        .hero-text {
+            color: #fff;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            border-bottom: 4px solid var(--secondary-orange);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary-orange);
+            margin-bottom: 20px;
+        }
+
+        /* Counters */
+        .counter-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-orange);
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Gallery */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover { color: var(--secondary-orange); padding-left: 5px; }
+
+        /* Page Transitions */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Top Button */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: var(--secondary-orange);
+            color: #fff;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center; align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            border: none;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center; align-items: center;
+        }
+
+        .lightbox img { max-width: 90%; max-height: 80%; border: 5px solid #fff; }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: #fff; font-size: 40px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll Top -->
+    <button id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">A&T <span>Central Heating</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('services')">Our Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('testimonials')">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('gallery')">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE: HOME -->
+    <div id="home" class="page-content active">
+        <!-- Hero Section -->
+        <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('images/slide1.jpg');">
+                    <div class="hero-overlay">
+                        <div class="container hero-text text-center">
+                            <h1 class="display-3 fw-bold">Welcome to A&T Central Heating</h1>
+                            <p class="lead mb-4">Top-notch plumbing and heating services in Greater Manchester.</p>
+                            <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">Get a Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url(images/slide2.jpg);">
+                    <div class="hero-overlay">
+                        <div class="container hero-text text-center">
+                            <h1 class="display-3 fw-bold">Professional Boiler Repair</h1>
+                            <p class="lead mb-4">Gas and Electric boiler experts available 24/7 for emergencies.</p>
+                            <a href="#" class="btn btn-primary btn-lg" onclick="showPage('services')">Our Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- Services Preview -->
+        <section class="section-padding container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Our Professional Services</h2>
+                <div class="mx-auto" style="width: 80px; height: 3px; background: var(--secondary-orange);"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="service-card">
+                        <i class="fas fa-tools"></i>
+                        <h4>Boiler Repair</h4>
+                        <p>Specialist repair for all gas and electric boiler brands.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card">
+                        <i class="fas fa-faucet"></i>
+                        <h4>Plumbing</h4>
+                        <p>Complete residential and commercial plumbing solutions.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card">
+                        <i class="fas fa-fire"></i>
+                        <h4>Heating</h4>
+                        <p>Full central heating installation and maintenance.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Safety Checks</h4>
+                        <p>Official Gas Safe inspections for landlords and owners.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="bg-light-grey section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="counter-box">
+                            <div class="counter-number" data-target="10">0</div>
+                            <p>Years Experience</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="counter-box">
+                            <div class="counter-number" data-target="500">0</div>
+                            <p>Happy Customers</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="counter-box">
+                            <div class="counter-number" data-target="24">0</div>
+                            <p>24/7 Support</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="counter-box">
+                            <div class="counter-number" data-target="100">0</div>
+                            <p>Gas Safe Reg %</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section-padding text-center bg-primary text-white" style="background: linear-gradient(rgba(13, 42, 77, 0.9), rgba(13, 42, 77, 0.9)), url('https://images.unsplash.com/photo-1517646288020-92efd6a02451?auto=format&fit=crop&q=80&w=1920'); background-attachment: fixed; background-size: cover;">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-4">Need Emergency Boiler Repair?</h2>
+                <p class="lead mb-5">We respond quickly to all Manchester heating emergencies.</p>
+                <button class="btn btn-primary btn-lg pulse" onclick="showPage('contact')">Contact Us Now</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: ABOUT -->
+    <div id="about" class="page-content">
+        <section class="section-padding container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4">
+                    <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&q=80&w=1000" class="img-fluid rounded-4 shadow" alt="Our Team">
+                </div>
+                <div class="col-lg-6">
+                    <h6 class="text-uppercase text-primary fw-bold">Who We Are</h6>
+                    <h2 class="fw-bold mb-4">Years of Dedication to Manchester's Comfort</h2>
+                    <p>At A&T Central Heating, our mission is to provide reliable, efficient, and affordable heating and plumbing solutions. We started as a small family-run operation and have grown into one of Manchester's most trusted service providers.</p>
+                    <div class="row mt-4">
+                        <div class="col-6 mb-3">
+                            <h5 class="fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Mission</h5>
+                            <p class="small">Ensuring every home in Manchester stays warm and safe.</p>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h5 class="fw-bold"><i class="fas fa-eye text-success me-2"></i>Vision</h5>
+                            <p class="small">To be the #1 green-energy heating specialist locally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section-padding bg-light-grey">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Our Journey</h2>
+                <div class="row">
+                    <div class="col-md-10 mx-auto">
+                        <ul class="list-unstyled">
+                            <li class="mb-4 d-flex">
+                                <div class="bg-primary text-white p-3 rounded-circle me-4 h-50"><i class="fas fa-star"></i></div>
+                                <div>
+                                    <h5 class="fw-bold">2014 - Founded</h5>
+                                    <p>Started operations with a single van and a commitment to quality.</p>
+                                </div>
+                            </li>
+                            <li class="mb-4 d-flex">
+                                <div class="bg-primary text-white p-3 rounded-circle me-4 h-50"><i class="fas fa-users"></i></div>
+                                <div>
+                                    <h5 class="fw-bold">2018 - Team Expansion</h5>
+                                    <p>Hired our 5th certified Gas Safe engineer to meet growing demand.</p>
+                                </div>
+                            </li>
+                            <li class="d-flex">
+                                <div class="bg-primary text-white p-3 rounded-circle me-4 h-50"><i class="fas fa-award"></i></div>
+                                <div>
+                                    <h5 class="fw-bold">2024 - Industry Leaders</h5>
+                                    <p>Recognized as one of the top emergency repair specialists in the NW.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: SERVICES -->
+    <div id="services" class="page-content">
+        <section class="section-padding container">
+            <h2 class="text-center fw-bold mb-5">Detailed Services</h2>
+            
+            <div class="row mb-5 align-items-center">
+                <div class="col-md-6">
+                    <h3 class="fw-bold"><i class="fas fa-burn text-primary me-2"></i>Boiler Service & Repair</h3>
+                    <p>Whether it's a combi, system, or regular boiler, our engineers are trained in all major brands including Worcester Bosch, Vaillant, and Ideal. We offer annual servicing and emergency breakdown repairs.</p>
+                    <ul class="list-unstyled mb-4">
+                        <li><i class="fas fa-check text-warning me-2"></i>24/7 Emergency Response</li>
+                        <li><i class="fas fa-check text-warning me-2"></i>Gas & Electric Specialists</li>
+                        <li><i class="fas fa-check text-warning me-2"></i>Genuine Replacement Parts</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="showPage('contact')">Request Service</button>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded shadow" alt="Boiler">
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 order-md-2">
+                    <h3 class="fw-bold"><i class="fas fa-file-invoice-dollar text-primary me-2"></i>Landlord Safety Checks</h3>
+                    <p>Compliance is key. We provide comprehensive CP12 certificates, checking every gas appliance in your property to ensure it meets current UK safety standards.</p>
+                    <button class="btn btn-primary" onclick="showPage('contact')">Book Inspection</button>
+                </div>
+                <div class="col-md-6 order-md-1">
+                    <img src="https://images.unsplash.com/photo-1585829365234-781f8c480385?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded shadow" alt="Safety Check">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: TESTIMONIALS -->
+    <div id="testimonials" class="page-content">
+        <section class="section-padding container">
+            <h2 class="text-center fw-bold mb-5">What Our Clients Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-4 border-0 shadow-sm">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"AT Plumbing and Gas provided exceptional service when we needed it most. Highly recommend!"</p>
+                        <h6 class="fw-bold mb-0">- Sarah L.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 border-0 shadow-sm">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Prompt, professional, and very clean. They fixed our boiler leak in under an hour."</p>
+                        <h6 class="fw-bold mb-0">- James T.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 border-0 shadow-sm">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="fst-italic">"Best price I found in Manchester for a full central heating installation. Great work."</p>
+                        <h6 class="fw-bold mb-0">- Mike D.</h6>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: GALLERY -->
+    <div id="gallery" class="page-content">
+        <section class="section-padding container">
+            <h2 class="text-center fw-bold mb-5">Our Work Gallery</h2>
+            <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=800" alt="Work 1">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1621905252507-b354bcadcabc?auto=format&fit=crop&q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b354bcadcabc?auto=format&fit=crop&q=80&w=800" alt="Work 2">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1595113316349-9fa4ee24f884?auto=format&fit=crop&q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1595113316349-9fa4ee24f884?auto=format&fit=crop&q=80&w=800" alt="Work 3">
+                    </div>
+                </div>
+                <!-- Repeat for 8-12 images -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800" alt="Work 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: CONTACT -->
+    <div id="contact" class="page-content">
+        <section class="section-padding container">
+            <div class="row">
+                <div class="col-md-5 mb-5">
+                    <h2 class="fw-bold mb-4">Get In Touch</h2>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt text-primary fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Location</h6>
+                            <p>Manchester, England, United Kingdom</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone text-primary fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Call Us</h6>
+                            <p>+44 161 123 4567</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-envelope text-primary fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Email</h6>
+                            <p>info@atcentralheating.co.uk</p>
+                        </div>
+                    </div>
+                    <!-- Map Embed -->
+                    <div class="mt-4">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d151478.13600984184!2d-2.385461973685816!3d53.47222495340639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487a4d4c5226f5db%3A0xd9be143804da6bb!2sManchester!5e0!3m2!1sen!2suk!4v1714561234567!5m2!1sen!2suk" width="100%" height="250" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card p-4 border-0 shadow">
+                        <h4 class="fw-bold mb-4">Send us a message</h4>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="formName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="formEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="5" id="formMessage" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                        <div id="formSuccess" class="alert alert-success mt-3" style="display:none;">
+                            Thank you! Your message has been sent successfully.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-4">A&T <span>Central Heating</span></h4>
+                    <p>Professional plumbing and heating services serving the Greater Manchester community with pride and expertise.</p>
+                    <div class="d-flex mt-3">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-4">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#" onclick="showPage('home')">Home</a>
+                        <a href="#" onclick="showPage('about')">About Us</a>
+                        <a href="#" onclick="showPage('services')">Our Services</a>
+                        <a href="#" onclick="showPage('gallery')">Gallery</a>
+                        <a href="#" onclick="showPage('contact')">Contact Us</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-4">Our Office</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Manchester, England, UK</p>
+                    <p><i class="fas fa-phone me-2"></i> +44 161 123 4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@atcentralheating.co.uk</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center small">
+                &copy; 2024 - 2025 A&T Central Heating. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox UI -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <img id="lightboxImg" src="">
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Page Navigation System
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show requested page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update Nav Active State
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.innerText.toLowerCase().includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Reset home counters if home is shown
+            if (pageId === 'home') {
+                startCounters();
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close mobile menu if open
+            const navCollapse = document.getElementById('navbarNav');
+            if (navCollapse.classList.contains('show')) {
+                bootstrap.Collapse.getInstance(navCollapse).hide();
+            }
+        }
+
+        // Counter Animation
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    const speed = target / 100;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target + (counter.getAttribute('data-target') === '10' ? '+' : '');
+                    }
+                };
+                counter.innerText = '0';
+                updateCount();
+            });
+        }
+
+        // Lightbox Functions
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightboxImg').src = src;
+            lb.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // Preloader & Initial Setup
+        window.addEventListener('load', () => {
+            document.getElementById('preloader').style.display = 'none';
+            startCounters();
+        });
+
+        // Scroll Top Button Logic
+        window.onscroll = function() {
+            const btn = document.getElementById('scrollTop');
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                btn.style.display = "flex";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        document.getElementById('scrollTop').onclick = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Form Validation
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+            const msg = document.getElementById('formMessage').value;
+
+            if (name && email && msg) {
+                this.style.display = 'none';
+                document.getElementById('formSuccess').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
